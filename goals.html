@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Your Goals</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial;
+            background: #eef5ff;
+            padding: 40px;
+        }
+
+        .navbar {
+            background: #003c80;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #003c80;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #b6c7e1;
+            border-radius: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0055d4;
+        }
+
+        #goTrackBtn {
+            display: none;
+            margin-top: 20px;
+            background: #00b33c;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="tracker.html">Track</a>
+    <a href="progress.html">Progress</a>
+    <a href="goals.html">Goals</a>
+    <a href="motivation.html">Motivation</a>
+</nav>
+
+<div class="container">
+    <h2>Set Your Goals</h2>
+
+    <input type="text" id="sub" placeholder="Subject Name">
+    <input type="date" id="goal" placeholder="Goal Date">
+
+    <button onclick="saveGoal()">Save Goal</button>
+
+    <a href="tracker.html">
+        <button id="goTrackBtn">Go to Track Page →</button>
+    </a>
+</div>
+
+
+<script>
+function saveGoal() {
+    let subject = document.getElementById("sub").value;
+    let goalDate = document.getElementById("goal").value;
+
+    if (subject === "" || goalDate === "") {
+        alert("Please enter both subject and goal date!");
+        return;
+    }
+
+    let goalData = {
+        subject: subject,
+        goalDate: goalDate
+    };
+
+    // Save to local storage
+    localStorage.setItem("goalData", JSON.stringify(goalData));
+
+    alert("Goal Saved Successfully!");
+
+    // Show navigation button
+    document.getElementById("goTrackBtn").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Progress</title>
+    <script src="/static/chart.min.js"></script>
+</head>
+<body>
+
+<h2>Enter Study Details</h2>
+
+<form method="POST">
+    <label>Subject:</label>
+    <input type="text" name="subject" required><br><br>
+
+    <label>Total Goal Hours:</label>
+    <input type="number" name="goal_hours" required><br><br>
+
+    <label>Completed Hours:</label>
+    <input type="number" name="completed_hours" required><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<h2>Your Progress Chart</h2>
+<canvas id="barChart" width="500" height="250"></canvas>
+
+<script>
+fetch("/progress_data")
+    .then(response => response.json())
+    .then(data => {
+        new Chart(document.getElementById("barChart"), {
+            type: "bar",
+            data: {
+                labels: data.subjects,
+                datasets: [
+                    {
+                        label: "Completed Hours",
+                        data: data.completed
+                    },
+                    {
+                        label: "Goal Hours",
+                        data: data.goals
+                    }
+                ]
+            }
+        });
+    });
+</script>
+
+<hr>
+
+<h2>Saved Subjects</h2>
+
+<table border="1">
+    <tr>
+        <th>Subject</th>
+        <th>Goal Hours</th>
+        <th>Completed Hours</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
